@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-label="Блок-схема соединений платы вентилятора">
+ <style>
+  .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.head{font:700 28px Arial,sans-serif;fill:#0f172a}.sub{font:16px Arial,sans-serif;fill:#475569}.label{font:700 19px Arial,sans-serif;fill:#0f172a}.small{font:15px Arial,sans-serif;fill:#334155}.box{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5;rx:10}.protect{fill:#fff7ed;stroke:#ea580c;stroke-width:2.5;rx:10}.ctrl{fill:#f0fdf4;stroke:#16a34a;stroke-width:2.5;rx:10}.wire{fill:none;stroke:#334155;stroke-width:3}.power{fill:none;stroke:#dc2626;stroke-width:4}.signal{fill:none;stroke:#2563eb;stroke-width:3}.gnd{fill:none;stroke:#475569;stroke-width:3}.note{fill:#fefce8;stroke:#ca8a04;stroke-width:2;rx:8}
+ </style>
+ <rect class="bg" width="1500" height="920"/>
+ <text x="45" y="52" class="head">Плата управления 12 В вентилятором — обзор соединений</text>
+ <text x="45" y="81" class="sub">Точные номера выводов, полярность и полный netlist: SCHEMATIC.md</text>
+
+ <rect class="panel" x="35" y="105" width="1430" height="260" rx="14"/>
+ <text x="55" y="140" class="label">Питание и двигатель</text>
+ <rect class="box" x="70" y="170" width="125" height="68"/><text x="92" y="198" class="label">J1</text><text x="81" y="222" class="small">10–15 В</text>
+ <rect class="protect" x="245" y="170" width="145" height="68"/><text x="264" y="198" class="label">F1 4 А</text><text x="263" y="222" class="small">замедл.</text>
+ <rect class="protect" x="440" y="170" width="175" height="68"/><text x="469" y="198" class="label">D1 Шоттки</text><text x="468" y="222" class="small">A → K</text>
+ <rect class="box" x="770" y="170" width="175" height="68"/><text x="787" y="198" class="label">J2 двигатель</text><text x="800" y="222" class="small">+ / FAN_SW</text>
+ <rect class="ctrl" x="1100" y="170" width="150" height="68"/><text x="1132" y="198" class="label">Q1 N-MOS</text><text x="1141" y="222" class="small">low-side</text>
+ <path class="power" d="M195 204 H245 M390 204 H440 M615 204 H770"/><text x="640" y="187" class="small">+12_PROT</text>
+ <path class="wire" d="M945 204 H1010 V280 H1175 V238"/><text x="970" y="264" class="small">FAN_SW</text>
+ <rect class="protect" x="710" y="270" width="175" height="55"/><text x="726" y="304" class="small">D3: A=FAN_SW, K=+12</text>
+ <path class="signal" d="M797 270 V238 M885 298 H1010"/>
+ <rect class="protect" x="460" y="270" width="205" height="55"/><text x="477" y="304" class="small">D2 TVS + C1/C2</text>
+ <path class="power" d="M565 238 V270"/>
+ <path class="gnd" d="M1250 204 H1375 V335 H1400 M565 325 V335 H1400"/>
+ <text x="1340" y="324" class="small">GND</text>
+
+ <rect class="panel" x="35" y="385" width="1430" height="230" rx="14"/>
+ <text x="55" y="420" class="label">Питание логики и управление затвором</text>
+ <rect class="box" x="85" y="456" width="230" height="75"/><text x="102" y="485" class="label">U2 MCP1799</text><text x="104" y="512" class="small">+12_PROT → +3V3</text>
+ <rect class="ctrl" x="545" y="456" width="240" height="75"/><text x="562" y="485" class="label">U1 STM32G031</text><text x="562" y="512" class="small">PA8: ШИМ 20 кГц</text>
+ <rect class="protect" x="910" y="456" width="210" height="75"/><text x="927" y="485" class="label">R3 + D4 + C7/C8</text><text x="931" y="512" class="small">питание +DRV ≤15 В</text>
+ <rect class="ctrl" x="1185" y="456" width="180" height="75"/><text x="1200" y="485" class="label">U3 TC4420</text><text x="1199" y="512" class="small">драйвер затвора</text>
+ <path class="power" d="M170 456 V438 H910 M315 492 H545"/><text x="357" y="477" class="small">+3V3</text>
+ <path class="signal" d="M785 492 H840 V568 H1270 V531"/><text x="899" y="560" class="small">PWM_CMD, R2→GND</text>
+ <path class="power" d="M1120 493 H1185"/><text x="1123" y="476" class="small">+DRV</text>
+ <path class="signal" d="M1365 493 H1410 V575 H1175 V605"/><text x="1290" y="591" class="small">R4 → gate Q1, R5→GND</text>
+ <text x="73" y="581" class="small">C3/C4 у U2; C5/C6 у U1. Общая земля, но силовой ток в обход АЦП.</text>
+
+ <rect class="panel" x="35" y="635" width="1430" height="250" rx="14"/>
+ <text x="55" y="670" class="label">Датчик, связь и индикация</text>
+ <rect class="box" x="78" y="704" width="205" height="76"/><text x="101" y="733" class="label">J3 NTC 10 кОм</text><text x="101" y="760" class="small">кабель 1 м → GND</text>
+ <rect class="protect" x="330" y="704" width="240" height="76"/><text x="347" y="733" class="label">R6 10 кОм</text><text x="347" y="760" class="small">+3V3 → NTC_SIG</text>
+ <rect class="protect" x="620" y="704" width="225" height="76"/><text x="637" y="733" class="label">D5 + R7 + C9</text><text x="638" y="760" class="small">ESD + фильтр АЦП</text>
+ <rect class="ctrl" x="900" y="704" width="240" height="76"/><text x="916" y="733" class="label">U1 PA0 / ADC</text><text x="917" y="760" class="small">0…80 °C, обрыв, КЗ</text>
+ <path class="signal" d="M283 743 H330 M570 743 H620 M845 743 H900"/>
+ <rect class="box" x="80" y="810" width="330" height="50"/><text x="94" y="842" class="small">J4 UART: GND, TX→Pi RX, RX←Pi TX</text>
+ <rect class="box" x="440" y="810" width="370" height="50"/><text x="453" y="842" class="small">J5 SWD: 3V3, IO, CLK, NRST, GND</text>
+ <rect class="box" x="840" y="810" width="510" height="50"/><text x="854" y="842" class="small">LED1 питание · LED2 команда вентилятора · LED3 датчик</text>
+</svg>
